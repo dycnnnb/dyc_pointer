@@ -1,0 +1,44 @@
+appId: com.dyc-pointer.app
+productName: DYC Pointer
+copyright: Copyright (c) 2026
+
+compression: normal
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+  - "node_modules/uiohook-napi/**/*"
+  - "node_modules/node-gyp-build/**/*"
+  - "node_modules/electron-store/**/*"
+  - "!**/*.map"
+
+extraResources:
+  - from: resources/logo.jpg
+    to: logo.jpg
+
+asAR: true
+asarUnpack:
+  - "node_modules/uiohook-napi/**/*"
+  - "node_modules/node-gyp-build/**/*"
+
+win:
+  icon: build/icon.ico
+  artifactName: "DYC-Pointer-Setup-${version}.${ext}"
+  target:
+    - target: nsis
+      arch: [x64]
+
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DYC Pointer
+  uninstallDisplayName: DYC Pointer

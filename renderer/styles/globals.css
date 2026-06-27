@@ -1,0 +1,1060 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: rgba(255, 255, 255, 0.5);
+  --accent-rgb: 255 255 255;
+  --accent-glow: rgb(255 255 255 / 0.45);
+  --glass-alpha: 0.78;
+  --glass-blur: 28px;
+  --glass-saturate: 160%;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Inter, sans-serif;
+  color: rgba(255, 255, 255, 0.95);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html,
+body {
+  background-color: transparent !important;
+}
+
+html.dark,
+html.dark body,
+html.dark #root {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 对话消息内容支持选中复制 */
+.ai-md,
+.ai-md p,
+.ai-md li,
+.ai-md code,
+.ai-md pre,
+.ai-md blockquote,
+.ai-md h1,
+.ai-md h2,
+.ai-md h3,
+.msg-bubble {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Animated gradient border for liquid glass effect */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Siri-like listening bars — bounce in place */
+@keyframes dyc-listen-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* Siri Orb 呼吸动画 */
+@keyframes siri-breathe {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(96,165,250,0.3)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(96,165,250,0.5)); }
+}
+
+/* Siri 面板入场光晕 */
+@keyframes siri-panel-glow {
+  0%, 100% { box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 40px rgba(96,165,250,0.08); }
+  50% { box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 60px rgba(96,165,250,0.15); }
+}
+
+/* Siri 状态指示灯脉动 */
+@keyframes siri-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Liquid Glass — frosted-skin
+ *
+ * Applies a micro-grain SVG texture that simulates physical frosted-glass grain.
+ * Combined with backdrop-blur + saturate for the translucent "liquid" look.
+ * The grain uses feTurbulence fractalNoise at low opacity with overlay blend.
+ */
+.ap-frosted-skin {
+  position: relative;
+}
+
+.ap-frosted-skin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    transparent 100%
+  );
+  mix-blend-mode: overlay;
+}
+
+.ap-frosted-skin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Custom scrollbar for liquid glass effect */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Scrollbar for response area */
+.ai-md::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ai-md::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 3px;
+}
+
+.ai-md::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.ai-md::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ═══ ChatApp 增强样式 ═══ */
+
+/* Glass card — 通用毛玻璃卡片 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(140%);
+  border-radius: 16px;
+}
+
+/* Quick prompt card hover glow */
+.quick-prompt-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-prompt-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.quick-prompt-glow:hover::after {
+  opacity: 1;
+}
+
+/* 输入框焦点光晕增强 */
+.input-glow:focus-within {
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.08), inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* 消息气泡入场 */
+@keyframes msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 发送按钮就绪状态呼吸光效 */
+@keyframes send-ready-glow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(99,102,241,0.2), 0 0 40px rgba(34,211,238,0.05); }
+  50% { box-shadow: 0 4px 25px rgba(99,102,241,0.3), 0 0 50px rgba(34,211,238,0.1); }
+}
+
+/* ═══════════════════════════════════════════════════
+   ChatApp 增强动画库
+   ═══════════════════════════════════════════════════ */
+
+/* ── 背景浮动光斑 ── */
+@keyframes float-orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.15; }
+  25% { transform: translate(30px, -20px) scale(1.1); opacity: 0.25; }
+  50% { transform: translate(-20px, -40px) scale(0.9); opacity: 0.18; }
+  75% { transform: translate(-30px, 10px) scale(1.05); opacity: 0.22; }
+}
+
+@keyframes float-orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.12; }
+  33% { transform: translate(-40px, 20px) scale(1.15); opacity: 0.2; }
+  66% { transform: translate(20px, -30px) scale(0.85); opacity: 0.16; }
+}
+
+@keyframes float-orb-3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+  50% { transform: translate(25px, -25px) rotate(180deg); opacity: 0.2; }
+}
+
+/* ── SiriOrb 增强呼吸 ── */
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.3));
+  }
+  50% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 25px rgba(255,255,255,0.5));
+  }
+}
+
+@keyframes orb-ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orb-ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.15); opacity: 0.6; }
+}
+
+@keyframes orb-core-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(120,160,255,0.3), inset 0 0 10px rgba(255,255,255,0.1); }
+  50% { box-shadow: 0 0 35px rgba(120,160,255,0.5), inset 0 0 15px rgba(255,255,255,0.15); }
+}
+
+/* ── 快捷卡片动画 ── */
+@keyframes card-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ── 输入框动画 ── */
+@keyframes input-focus-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
+@keyframes input-border-glow {
+  0%, 100% { border-color: rgba(255,255,255,0.3); }
+  50% { border-color: rgba(255,255,255,0.5); }
+}
+
+/* ── 按钮动画 ── */
+@keyframes btn-ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes btn-glow-pulse {
+  0%, 100% { box-shadow: 0 4px 15px rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 4px 25px rgba(255,255,255,0.4), 0 0 40px rgba(255,255,255,0.15); }
+}
+
+@keyframes mic-pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes mic-active-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+  50% { box-shadow: 0 0 20px 8px rgba(255,255,255,0.2); }
+}
+
+/* ── 消息动画 ── */
+@keyframes msg-slide-in-right {
+  from { opacity: 0; transform: translateX(20px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes msg-slide-in-left {
+  from { opacity: 0; transform: translateX(-20px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes msg-glow-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* ── 思考指示器动画 ── */
+@keyframes think-dot-bounce {
+  0%, 80%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-12px) scale(1.2); }
+}
+
+@keyframes think-dot-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50% { filter: drop-shadow(0 0 10px currentColor); }
+}
+
+/* ── 状态指示灯动画 ── */
+@keyframes status-dot-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 8px currentColor; }
+  50% { transform: scale(1.3); box-shadow: 0 0 16px currentColor; }
+}
+
+@keyframes status-dot-ripple {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+/* ── 标题栏动画 ── */
+@keyframes header-glass-shine {
+  0% { background-position: -100% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── 历史侧栏动画 ── */
+@keyframes history-item-enter {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── 音频可视化动画 ── */
+@keyframes audio-bar-dance {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes audio-bar-glow {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 2px currentColor); }
+  50% { filter: brightness(1.3) drop-shadow(0 0 6px currentColor); }
+}
+
+/* ── 错误消息动画 ── */
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+@keyframes error-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.3); }
+  50% { box-shadow: 0 0 15px 2px rgba(239,68,68,0.2); }
+}
+
+/* ── 加载动画 ── */
+@keyframes loading-spinner {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loading-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ── 背景装饰 ── */
+@keyframes bg-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes bg-noise-move {
+  from { transform: translate(0, 0); }
+  to { transform: translate(50px, 50px); }
+}
+
+/* ═══════════════════════════════════════════════════
+   工具类
+   ═══════════════════════════════════════════════════ */
+
+/* 浮动光斑容器 */
+.bg-float-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bg-float-orbs .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+/* 快捷卡片悬浮效果 */
+.quick-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: 0 8px 25px rgba(255,255,255,0.15), 0 0 40px rgba(255,255,255,0.05);
+}
+
+.quick-card:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* 按钮点击涟漪 */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+  transform: scale(0);
+  opacity: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.btn-ripple:active::after {
+  animation: btn-ripple 0.4s ease-out;
+}
+
+/* 输入框聚焦动画 */
+.input-focus-anim {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-focus-anim:focus {
+  animation: input-focus-ring 0.6s ease-out;
+  border-color: rgba(255,255,255,0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.1), 0 4px 20px rgba(255,255,255,0.1);
+}
+
+/* 消息入场 */
+.msg-enter-right {
+  animation: msg-slide-in-right 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.msg-enter-left {
+  animation: msg-slide-in-left 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 思考指示器 */
+.think-dot {
+  animation: think-dot-bounce 1.2s ease-in-out infinite, think-dot-glow 1.2s ease-in-out infinite;
+}
+
+.think-dot:nth-child(2) { animation-delay: 0.15s; }
+.think-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* 状态指示灯 */
+.status-dot-active {
+  animation: status-dot-pulse 1.5s ease-in-out infinite;
+}
+
+/* 发送按钮就绪 */
+.send-btn-ready {
+  animation: btn-glow-pulse 2s ease-in-out infinite;
+}
+
+/* 麦克风录音动画 */
+.mic-recording {
+  animation: mic-active-glow 1.5s ease-in-out infinite;
+}
+
+.mic-recording .pulse-ring {
+  animation: mic-pulse-ring 1.5s ease-out infinite;
+}
+
+/* 音频条动画 */
+.audio-bar {
+  animation: audio-bar-dance 0.8s ease-in-out infinite;
+}
+
+.audio-bar:nth-child(2) { animation-delay: 0.05s; }
+.audio-bar:nth-child(3) { animation-delay: 0.1s; }
+.audio-bar:nth-child(4) { animation-delay: 0.15s; }
+.audio-bar:nth-child(5) { animation-delay: 0.2s; }
+.audio-bar:nth-child(6) { animation-delay: 0.25s; }
+.audio-bar:nth-child(7) { animation-delay: 0.3s; }
+.audio-bar:nth-child(8) { animation-delay: 0.35s; }
+.audio-bar:nth-child(9) { animation-delay: 0.4s; }
+.audio-bar:nth-child(10) { animation-delay: 0.45s; }
+.audio-bar:nth-child(11) { animation-delay: 0.5s; }
+.audio-bar:nth-child(12) { animation-delay: 0.55s; }
+
+/* 错误消息 */
+.error-msg {
+  animation: error-shake 0.5s ease-in-out, error-glow 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   Liquid Glass 设计系统 v3 (融合 liquid-glass-main 开源项目)
+   核心改进：采用开源项目的 ::before(内阴影+底色) + ::after(backdrop-filter折射)
+   结构，通过 LiquidGlassEngine 动态生成位移图实现物理真实折射
+   ═══════════════════════════════════════════════════ */
+
+/* ── 液态玻璃设计 Token (对应开源项目 CSS 变量) ── */
+:root {
+  /* 开源项目变量 — 纯透明无色 */
+  --tint-color: 255, 255, 255;
+  --tint-opacity: 0.02;
+  --shadow-blur: 20px;
+  --shadow-spread: -5px;
+  --shadow-color: rgba(255, 255, 255, 0.3);
+  --outer-shadow-blur: 24px;
+  --glass-radius: 28px;
+  --accent: rgba(255, 255, 255, 0.5);
+
+  /* 保留兼容变量 */
+  --lg-thickness: 32px;
+  --lg-blur: 8px;
+  --lg-saturate: 180%;
+  --lg-refractive-index: 3.0;
+  --lg-light-angle: 135deg;
+  --lg-light-intensity: 0.85;
+  --lg-ambient-strength: 0.12;
+  --lg-chromatic-aberration: 0;
+  --lg-glass-color: rgba(255, 255, 255, 0.02);
+  --lg-inner-shadow: 0.15;
+  --lg-edge-width: 1px;
+
+  /* 超椭圆圆角 */
+  --squircle-sm: 12px;
+  --squircle-md: 20px;
+  --squircle-lg: 28px;
+  --squircle-xl: 36px;
+  --squircle-full: 9999px;
+}
+
+/* ── 超椭圆形状 (Squircle) ── */
+.squircle { border-radius: var(--squircle-md); }
+.squircle-sm { border-radius: var(--squircle-sm); }
+.squircle-lg { border-radius: var(--squircle-lg); }
+.squircle-xl { border-radius: var(--squircle-xl); }
+.squircle-full { border-radius: var(--squircle-full); }
+
+/* ── 液态玻璃材质基础类 (开源项目结构) ──
+ * 主元素   = backdrop-filter SVG 折射 + 外阴影 + 隔离
+ * ::before = 内阴影 + 底色 (inset box-shadow + background-color)
+ *
+ * url(#lg-refract) 是 LiquidGlassSVG 在挂载时生成的物理折射 filter
+ * 包含 feDisplacementMap 位移折射 + feColorMatrix 饱和度 + 高光
+ */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  /* SVG 物理折射 filter + blur 霜化 + saturate 饱和 */
+  backdrop-filter: url(#lg-refract) blur(2px) saturate(180%);
+  -webkit-backdrop-filter: url(#lg-refract) blur(2px) saturate(180%);
+  /* 外阴影 — 深度感 */
+  box-shadow: 0px 4px var(--outer-shadow-blur) rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+/* ::before — 内阴影 + 底色 (对应开源项目 .glassDiv::before) */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 var(--shadow-blur) var(--shadow-spread) var(--shadow-color);
+  background-color: rgba(var(--tint-color), var(--tint-opacity));
+  pointer-events: none;
+}
+
+/* ── 液态玻璃变体 ── */
+.liquid-glass-thick {
+  --tint-opacity: 0.08;
+  --shadow-blur: 28px;
+  --shadow-spread: -6px;
+  --shadow-color: rgba(255, 255, 255, 0.5);
+  --outer-shadow-blur: 32px;
+  backdrop-filter: url(#lg-refract-thick) blur(3px) saturate(180%);
+  -webkit-backdrop-filter: url(#lg-refract-thick) blur(3px) saturate(180%);
+}
+
+.liquid-glass-thin {
+  --tint-opacity: 0.03;
+  --shadow-blur: 12px;
+  --shadow-spread: -3px;
+  --shadow-color: rgba(255, 255, 255, 0.35);
+  --outer-shadow-blur: 16px;
+  backdrop-filter: url(#lg-refract-thin) blur(1px) saturate(160%);
+  -webkit-backdrop-filter: url(#lg-refract-thin) blur(1px) saturate(160%);
+}
+
+.liquid-glass-strong {
+  --tint-opacity: 0.1;
+  --shadow-blur: 36px;
+  --shadow-spread: -8px;
+  --shadow-color: rgba(255, 255, 255, 0.55);
+  --outer-shadow-blur: 40px;
+  --lg-saturate: 200%;
+  --lg-chromatic-aberration: 1.8;
+  backdrop-filter: url(#lg-refract-strong) blur(4px) saturate(200%);
+  -webkit-backdrop-filter: url(#lg-refract-strong) blur(4px) saturate(200%);
+}
+
+/* ── 环境光变体 ── */
+.liquid-glass-ambient {
+  backdrop-filter: url(#lg-refract) blur(4px) saturate(200%);
+  -webkit-backdrop-filter: url(#lg-refract) blur(4px) saturate(200%);
+}
+
+/* ── 简洁描边变体 ── */
+.liquid-glass-plain::before {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  background-color: rgba(var(--tint-color), 0.02);
+}
+
+/* ── GlassGlow — 触摸/悬停响应光晕 ── */
+/* 对应 Flutter GlassGlow widget: 径向渐变 + BlendMode.plus */
+.glass-glow {
+  position: relative;
+}
+
+.glass-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+.glass-glow:hover::before {
+  opacity: 1;
+}
+
+/* ── LiquidStretch — 果冻挤压拉伸动画 ── */
+/* 对应 Flutter LiquidStretch: 基于速度的 squash & stretch */
+@keyframes liquid-stretch-in {
+  0% { transform: scale(0.9, 1.1); }
+  40% { transform: scale(1.05, 0.95); }
+  70% { transform: scale(0.98, 1.02); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes liquid-stretch-press {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(0.92, 1.08); }
+  60% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+.liquid-stretch {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-stretch:active {
+  animation: liquid-stretch-press 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── 液态玻璃高光闪烁 ── */
+@keyframes glass-shimmer {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transform: translateX(-100%) skewX(-15deg);
+  pointer-events: none;
+}
+
+.glass-shimmer:hover::after {
+  animation: glass-shimmer 0.8s ease-out;
+}
+
+/* ── 液态玻璃边缘光晕 (对应 GlassGlow 的 boxShadow) ── */
+@keyframes glass-edge-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 4px 20px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 4px 30px rgba(255, 255, 255, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+}
+
+.glass-edge-glow {
+  animation: glass-edge-glow 3s ease-in-out infinite;
+}
+
+/* ── 液态玻璃底部导航指示器 (对应 _TabIndicator) ── */
+@keyframes tab-indicator-jelly {
+  0% { transform: scaleX(0.8) scaleY(1.1); }
+  50% { transform: scaleX(1.05) scaleY(0.95); }
+  100% { transform: scaleX(1) scaleY(1); }
+}
+
+.tab-indicator-liquid {
+  animation: tab-indicator-jelly 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── 液态玻璃 Logo 容器 ── */
+.logo-glass {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.logo-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.06) 80%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.logo-glass::after {
+  display: none;
+}
+
+.logo-glass-no-chromatic::after {
+  display: none;
+}
+
+/* ── 液态玻璃标语文字 ── */
+.slogan-glass {
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.1));
+}
+
+/* ── 液态玻璃消息气泡 ── */
+.bubble-glass-user {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.bubble-glass-user::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 40%);
+  mix-blend-mode: overlay;
+}
+
+.bubble-glass-assistant {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.bubble-glass-assistant::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+  mix-blend-mode: overlay;
+}
+
+/* ── 液态玻璃输入框 ── */
+.input-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-glass:focus,
+.input-glass:focus-within {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 0 0 3px rgba(255, 255, 255, 0.08),
+    0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ── 液态玻璃按钮 ── */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  mix-blend-mode: overlay;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-glass:active {
+  transform: scale(0.96);
+}
+
+/* ── 液态玻璃强调按钮 (发送/继续等) ── */
+.btn-glass-accent {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(200%);
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glass-accent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 50%);
+  mix-blend-mode: overlay;
+}
+
+.btn-glass-accent::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  transform: skewX(-15deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.btn-glass-accent:hover::after {
+  left: 150%;
+}
+
+/* ── 液态玻璃设置卡片 ── */
+.section-glass {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 40%);
+  mix-blend-mode: overlay;
+}
+
+/* ── 液态玻璃快速卡片 ── */
+.quick-card-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-card-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  mix-blend-mode: overlay;
+}
+
+.quick-card-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.quick-card-glass:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.quick-card-glass:hover::after {
+  opacity: 1;
+}
+
+.quick-card-glass:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ── Error toast fade-in ── */
+@keyframes toast-fade-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
