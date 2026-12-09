@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="640" viewBox="0 0 790 640" role="img" aria-labelledby="title">
+  <title id="title">Anywhere 本地测试台浮窗设计</title>
+  <defs>
+    <linearGradient id="edge" x2="1" y2="0">
+      <stop stop-color="#95ccff"/>
+      <stop offset="1" stop-color="#45689d"/>
+    </linearGradient>
+    <clipPath id="window"><rect x="1" y="1" width="788" height="638" rx="8"/></clipPath>
+    <style>
+      text {font: 12px "Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;fill:#eef2f8}
+      .muted {fill:#a5b0bf} .blue {fill:#96bfff} .amber {fill:#efbc78} .green {fill:#8bdcb7}
+      .heading {font-size:23px;font-weight:700} .section {font-size:15px;font-weight:700}
+      .brand {font:700 17px "Segoe UI",sans-serif} .small {font-size:11px}
+      .mono {font:12px Consolas,monospace;fill:#a5b0bf}
+      .line {stroke:#2b3543;stroke-width:1} .dark {fill:#102137;font-weight:700}
+      .icon {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <symbol id="cursor" viewBox="0 0 24 24"><path class="icon" d="M4 4l16 6-7 3-3 7z"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse class="icon" cx="12" cy="6" rx="8" ry="3"/><path class="icon" d="M4 6v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path class="icon" d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10zm-3-10 2 2 4-4"/></symbol>
+    <symbol id="activity" viewBox="0 0 24 24"><path class="icon" d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path class="icon" d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path class="icon" d="m5 6 6 6-6 6m9 0h5"/></symbol>
+  </defs>
+  <rect x="1" y="1" width="788" height="638" rx="8" fill="#10141a" stroke="#435b80"/>
+  <g clip-path="url(#window)">
+    <rect x="1" y="1" width="788" height="60" fill="#151b23"/>
+    <rect x="1" y="1" width="788" height="2" fill="url(#edge)"/>
+  </g>
+  <path class="line" d="M2 61h786"/>
+  <rect x="24" y="17" width="29" height="29" rx="6" fill="#232f43"/>
+  <use href="#cursor" x="30" y="23" width="17" height="17" color="#96bfff"/>
+  <text x="63" y="37" class="brand">Anywhere</text>
+  <circle cx="704" cy="31" r="3" fill="#8bdcb7"/>
+  <text x="716" y="36" class="muted">本地模拟</text>
+
+  <text x="24" y="105" class="heading">本地测试台</text>
+  <text x="24" y="130" class="muted">模拟输入与结果核验</text>
+  <rect x="654" y="85" width="112" height="38" rx="6" fill="#171e28" stroke="#2b3543"/>
+  <use href="#database" x="669" y="96" width="16" height="16" color="#a5b0bf"/>
+  <text x="695" y="108">检查模型</text>
+
+  <text x="24" y="173" class="muted">次数</text>
+  <rect x="60" y="150" width="132" height="36" rx="6" fill="#151b23" stroke="#2b3543"/>
+  <rect x="63" y="153" width="41" height="30" rx="4" fill="#263850"/>
+  <text x="84" y="172" text-anchor="middle" class="blue">1</text>
+  <text x="126" y="172" text-anchor="middle" class="muted">5</text>
+  <text x="169" y="172" text-anchor="middle" class="muted">20</text>
+  <rect x="554" y="149" width="83" height="38" rx="6" fill="#171e28" stroke="#2b3543"/>
+  <rect x="570" y="163" width="10" height="10" rx="1.5" fill="none" stroke="#8290a3"/>
+  <text x="590" y="173" class="muted">停止</text>
+  <rect x="646" y="149" width="120" height="38" rx="6" fill="#86b5ff"/>
+  <path d="M662 161v14l11-7z" fill="none" stroke="#102137" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="683" y="173" class="dark">运行测试</text>
+
+  <rect x="24" y="205" width="742" height="52" rx="6" fill="#191d23" stroke="#3d3b35"/>
+  <use href="#shield" x="38" y="223" width="17" height="17" color="#efbc78"/>
+  <text x="64" y="236" class="amber">循环保护</text>
+  <text x="244" y="236">并发 1</text>
+  <text x="367" y="236">最多 20 次</text>
+  <text x="504" y="236">超时终止</text>
+  <text x="681" y="236">不自动重试</text>
+
+  <path class="line" d="M24 280h742"/>
+  <use href="#activity" x="25" y="300" width="17" height="17" color="#96bfff"/>
+  <text x="52" y="314" class="section">节点记录</text>
+  <rect x="679" y="295" width="87" height="26" rx="5" fill="#20342f"/>
+  <text x="723" y="312" text-anchor="middle" class="green small">示例 · 已通过</text>
+  <rect x="24" y="334" width="742" height="222" rx="6" fill="#151b23" stroke="#2b3543"/>
+  <rect x="25" y="371" width="740" height="184" fill="#10141a"/>
+  <path class="line" d="M25 371h740m-740 46h740m-740 46h740m-740 46h740"/>
+  <text y="357" class="muted small"><tspan x="38">节点</tspan><tspan x="186">状态</tspan><tspan x="258">详情</tspan><tspan x="751" text-anchor="end">用时</tspan></text>
+  <text y="398"><tspan x="38">观察</tspan><tspan x="186" class="green">通过</tspan><tspan x="258" class="muted">模拟窗口已绑定</tspan><tspan x="751" text-anchor="end" class="mono">0.04 ms</tspan></text>
+  <text y="444"><tspan x="38">解析</tspan><tspan x="186" class="green">通过</tspan><tspan x="258" class="muted">单步动作通过校验</tspan><tspan x="751" text-anchor="end" class="mono">0.06 ms</tspan></text>
+  <text y="490"><tspan x="38">坐标换算</tspan><tspan x="186" class="green">通过</tspan><tspan x="258" class="muted">物理落点 (320, 440)</tspan><tspan x="751" text-anchor="end" class="mono">0.03 ms</tspan></text>
+  <text y="536"><tspan x="38">最终验证</tspan><tspan x="186" class="green">通过</tspan><tspan x="258" class="muted">目标字段与预期文本一致</tspan><tspan x="751" text-anchor="end" class="mono">0.03 ms</tspan></text>
+
+  <use href="#terminal" x="24" y="583" width="15" height="15" color="#8290a3"/>
+  <text x="48" y="594" class="muted small">模型推理：关闭　/　桌面输入：关闭</text>
+  <text x="650" y="594" class="blue">查看完整日志</text>
+  <use href="#external" x="748" y="582" width="16" height="16" color="#96bfff"/>
+</svg>

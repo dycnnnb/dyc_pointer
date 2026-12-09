@@ -1,34 +1,47 @@
-# Dependencies
+# Local Windows app builds and runtime (binaries, models, and logs).
+/Anywhere.exe
+/build/
+/dist/
+/temp/
+/backend/runtime/
+*.log
+
+# Model weights are distributed separately from the source repository.
+*.gguf
+*.safetensors
+/hf-upload-ready/**/.cache/
+
+# Keep the dataset documentation, not the private data or generated reports.
+/hf-dataset/*
+!/hf-dataset/README.md
+!/hf-dataset/EVALUATION.md
+
+# Local credentials and environment files.
+accesstoken.txt
+access_token.txt
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python and JavaScript environments, dependencies, and caches.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
 node_modules/
 
-# Build output
-dist/
-dist-electron/
-release/
-
-# IDE
-.vscode/
-.idea/
-.trae/
-
-# OS
-Thumbs.db
+# OS metadata.
 .DS_Store
-
-# Logs
-*.log
-npm-debug.log*
-
-# Environment
-.env
-.env.local
-
-# Temp
-temp/
-tmp/
-
-# Electron
-out/
-
-# Open-source reference projects (do not push)
-开源项目/
+[Tt]humbs.db
+[Dd]esktop.ini

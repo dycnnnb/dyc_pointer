@@ -1,0 +1,6 @@
+pywebview==6.2.1
+Pillow>=10
+winrt-Windows.Globalization
+winrt-Windows.Graphics.Imaging
+winrt-Windows.Media.Ocr
+winrt-Windows.Storage.Streams

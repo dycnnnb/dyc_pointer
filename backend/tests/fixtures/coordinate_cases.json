@@ -1,0 +1,26 @@
+[
+  {
+    "name": "landscape_crop_letterbox",
+    "geometry": {
+      "origin": [-320, 80], "capture_size": [1280, 720], "dpi": [120, 120],
+      "crop": [240, 160, 800, 400], "resized_size": [400, 200], "padding": [0, 100, 0, 100]
+    },
+    "space": "canvas_normalized", "point": [0.5, 0.5], "expected": [320, 440]
+  },
+  {
+    "name": "portrait_top_right",
+    "geometry": {
+      "origin": [-50, -20], "capture_size": [480, 800], "dpi": [144, 144],
+      "crop": [0, 0, 480, 800], "resized_size": [480, 800], "padding": [0, 0, 0, 0]
+    },
+    "space": "capture_normalized", "point": [1, 0], "expected": [429, -20]
+  },
+  {
+    "name": "portrait_non_integer_resize",
+    "geometry": {
+      "origin": [-900, 51], "capture_size": [600, 900], "dpi": [96, 96],
+      "crop": [10, 20, 301, 501], "resized_size": [200, 334], "padding": [11, 7, 9, 5]
+    },
+    "space": "canvas_normalized", "point": [0.5, 0.5], "expected": [-742, 320]
+  }
+]

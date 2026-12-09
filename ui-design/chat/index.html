@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Anywhere</title>
+  <link rel="stylesheet" href="chat.css">
+  <script src="chat.js" defer></script>
+</head>
+<body>
+  <main class="glass" aria-label="Anywhere 聊天">
+    <header class="topbar">
+      <div class="drag-strip" data-window-drag="move" aria-hidden="true"></div>
+      <div class="pointer-control">
+        <button id="desktop-mode" class="icon" type="button" aria-label="桌面操作" aria-pressed="true" aria-describedby="pointer-tooltip" disabled><img src="assets/figma-pointer.svg" alt=""></button>
+        <div id="pointer-tooltip" class="pointer-tooltip" role="tooltip"><strong>桌面操作</strong><span id="pointer-mode"></span></div>
+      </div>
+      <span id="connection" role="status">正在连接本地后端</span>
+      <details id="settings">
+        <summary title="聊天设置" aria-label="聊天设置"><img src="assets/settings.svg" alt=""></summary>
+        <div class="menu">
+          <label>模型<select id="model"><option value="best-v6">best-v6</option><option value="base">Qwen3-VL 基础模型</option></select></label>
+          <label>设备<select id="device"><option value="gpu">NVIDIA GPU</option><option value="cpu">CPU</option></select></label>
+          <button id="check-model" type="button">检查后端</button>
+          <button id="release" type="button">释放模型</button>
+          <button id="new-chat" type="button">新建对话</button>
+        </div>
+      </details>
+      <button id="close-window" type="button" title="关闭 Anywhere" aria-label="关闭 Anywhere" disabled><img src="assets/close.svg" alt=""></button>
+    </header>
+
+    <div id="timeline" class="timeline" tabindex="0" aria-label="对话">
+      <aside id="backend-notice" class="notice" hidden>
+        <span class="notice-info" aria-hidden="true">i</span>
+        <p id="backend-error" class="backend-error" role="alert"></p>
+        <button id="dismiss-notice" type="button">知道了</button>
+      </aside>
+      <div id="messages" role="log" aria-label="聊天记录" aria-live="polite"></div>
+      <section id="working" class="plan" aria-label="本地推理进度" hidden>
+        <h1>本地推理</h1>
+        <div class="plan-item"><span class="plan-check"></span>检查运行环境</div>
+        <div class="plan-item"><span class="plan-check"></span>准备模型</div>
+        <div class="plan-item"><span class="plan-check"></span>生成回复</div>
+      </section>
+    </div>
+
+    <form id="composer" class="composer">
+      <div id="attachment" class="attachment" hidden>
+        <span id="attachment-label"></span>
+        <button id="remove" class="icon small" type="button" title="移除图片" aria-label="移除图片"><img src="assets/close.svg" alt=""></button>
+      </div>
+      <textarea id="prompt" rows="2" aria-label="消息" placeholder="想问点什么？"></textarea>
+      <div class="composer-tools">
+        <button id="attach" class="icon" type="button" title="添加图片" aria-label="添加图片" disabled><img src="assets/figma-image.svg" alt=""></button>
+        <button id="code" class="icon" type="button" title="代码模式" aria-label="代码模式" aria-pressed="false"><img src="assets/figma-code.svg" alt=""></button>
+        <button id="mic" class="icon" type="button" title="本地语音输入" aria-label="本地语音输入" aria-pressed="false"><img src="assets/figma-mic.svg" alt=""></button>
+        <button id="send" class="icon send" type="submit" title="发送" aria-label="发送" disabled><img class="send-inactive" src="assets/figma-send-disabled.svg" alt=""><img class="send-active" src="assets/figma-send.svg" alt=""></button>
+        <button id="stop" class="icon send" type="button" title="停止生成" aria-label="停止生成" hidden><span></span></button>
+      </div>
+    </form>
+    <div class="resize-rails" aria-hidden="true">
+      <span data-resize="n"></span><span data-resize="s"></span>
+      <span data-resize="e"></span><span data-resize="w"></span>
+      <span data-resize="nw"></span><span data-resize="ne"></span>
+      <span data-resize="sw"></span><span data-resize="se" class="resize-grip"></span>
+    </div>
+  </main>
+</body>
+</html>
